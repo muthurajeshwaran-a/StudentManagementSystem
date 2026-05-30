@@ -1,0 +1,217 @@
+﻿<style>
+    .dashboard-card {
+        border-radius: 16px;
+        margin-bottom: 0;
+    }
+
+    .stats-card {
+        border-radius: 16px;
+    }
+
+    .recent-card {
+        min-height: 100%;
+    }
+</style>
+
+<div class="container-fluid">
+
+    <!-- Chart + Recent Students -->
+    <div class="row g-3 mb-4">
+
+        <!-- CHART CARD -->
+        <div class="col-lg-8">
+
+            <div class="card dashboard-card h-100">
+
+                <div class="card-body">
+
+                    <h5 class="mb-4 fw-bold">
+                        Students By Department
+                    </h5>
+
+                    <canvas id="departmentChart"></canvas>
+
+                    <div class="chart-legend">
+
+                        <div class="legend-item">
+                            <span class="legend-dot"></span>
+                            <span>@ViewBag.TotalStudents Students</span>
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-dot"></span>
+                            <span>@ViewBag.TotalDepartments Departments</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RECENT STUDENTS -->
+        <div class="col-lg-4">
+
+            <div class="card dashboard-card recent-card h-100">
+
+                <div class="card-body">
+
+                    <h5 class="fw-bold mb-4">
+                        Recent Students
+                    </h5>
+
+                    @if (ViewBag.RecentStudents != null)
+                    {
+                        foreach (var student in ViewBag.RecentStudents)
+                        {
+                            <div class="recent-student">
+
+                                <div class="student-avatar">
+                                    @student.FirstName.Substring(0, 1)
+                                </div>
+
+                                <div class="student-info">
+
+                                    <h6>
+                                        @student.FirstName @student.LastName
+                                    </h6>
+
+                                    <p>
+                                        @student.Department
+                                    </p>
+
+                                </div>
+
+                            </div>
+                        }
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="row g-3">
+
+        <div class="col-md-3">
+
+            <div class="card stats-card">
+
+                <div class="card-body">
+
+                    <div class="stats-title">
+                        Total Students
+                    </div>
+
+                    <div class="stats-value">
+                        @ViewBag.TotalStudents
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card stats-card">
+
+                <div class="card-body">
+
+                    <div class="stats-title">
+                        Departments
+                    </div>
+
+                    <div class="stats-value">
+                        @ViewBag.TotalDepartments
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card stats-card">
+
+                <div class="card-body">
+
+                    <div class="stats-title">
+                        Users
+                    </div>
+
+                    <div class="stats-value">
+                        @ViewBag.TotalUsers
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card stats-card">
+
+                <div class="card-body">
+
+                    <div class="stats-title">
+                        Attendance
+                    </div>
+
+                    <div class="stats-value">
+                        @ViewBag.Attendance
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    var ctx = document.getElementById('departmentChart');
+
+    new Chart(ctx, {
+
+        type: 'bar',
+
+        data: {
+
+            labels: @Html.Raw(ViewBag.DepartmentLabels),
+
+             datasets: [{
+
+        label: 'Students',
+
+        data: @Html.Raw(ViewBag.DepartmentCounts),
+
+        backgroundColor: '#023E8A',
+
+        borderRadius: 8,
+
+        categoryPercentage: 2,
+
+        barPercentage: 0.2
+
+    }]
+        }
+
+    });
+
+</script>

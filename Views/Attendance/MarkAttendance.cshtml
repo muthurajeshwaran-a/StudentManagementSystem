@@ -1,0 +1,324 @@
+﻿@model StudentManagementSystem.ViewModels.MarkAttendanceViewModel
+
+<div class="card">
+
+    <div class="card-body">
+
+        <form asp-action="MarkAttendance"
+              method="post">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h3 class="mb-0">
+                    Mark Attendance
+                </h3>
+
+            </div>
+
+            <div class="row mb-3 align-items-end">
+
+                <div class="col-md-3">
+
+                    <label class="form-label fw-bold">
+                        Attendance Date
+                    </label>
+
+                    <input asp-for="AttendanceDate"
+                           type="date"
+                           class="form-control" />
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <label class="form-label fw-bold">
+                        Department
+                    </label>
+
+                    <select id="departmentFilter"
+                            class="form-select">
+
+                        <option value="">
+                            All Departments
+                        </option>
+
+                        <option value="Computer Science">
+                            Computer Science
+                        </option>
+
+                        <option value="Electronics">
+                            Electronics
+                        </option>
+
+                        <option value="Mechanical">
+                            Mechanical
+                        </option>
+
+                        <option value="Civil">
+                            Civil
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-6 text-end">
+                    <button type="button"
+                            class="btn btn-success"
+                            onclick="exportExcel()">
+
+                        <i class="bi bi-file-earmark-excel"></i>
+
+                        Export Excel
+
+                    </button>
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        <i class="bi bi-check-circle"></i>
+
+                        Save Attendance
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="attendance-table-container">
+
+                <table class="table table-bordered mb-0">
+
+                    <thead>
+
+                        <tr>
+
+                            <th style="width:120px;">
+                                Student Id
+                            </th>
+
+                            <th>
+                                Student Name
+                            </th>
+
+                            <th>
+                                Department
+                            </th>
+
+                            <th style="width:250px;">
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @for (int i = 0; i < Model.Students.Count; i++)
+                        {
+                            var student = Model.Students[i];
+
+                            <tr>
+
+                                <td>
+                                    @student.StudentId
+
+                                    <input type="hidden"
+                                           name="AttendanceList[@i].StudentId"
+                                           value="@student.StudentId" />
+                                </td>
+
+                                <td>
+                                    @student.FirstName @student.LastName
+                                </td>
+
+                                <td>
+                                    @student.Department
+                                </td>
+
+                                <td>
+
+                                    <select class="form-select"
+                                            name="AttendanceList[@i].Status">
+
+                                        <option value="Present">
+                                            Present
+                                        </option>
+
+                                        <option value="Absent">
+                                            Absent
+                                        </option>
+
+                                        <option value="Late">
+                                            Late
+                                        </option>
+
+                                    </select>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                    @* <tbody>
+
+                        @for (int i = 0; i < Model.Students.Count; i++)
+                        {
+                            var student = Model.Students[i];
+
+                            <tr>
+
+                                <td>
+
+                                    @student.StudentId
+
+                                    <input type="hidden"
+                                           name="AttendanceList[@i].StudentId"
+                                           value="@student.StudentId" />
+
+                                </td>
+
+                                <td>
+                                    @student.FirstName @student.LastName
+                                </td>
+
+                                <td>
+                                    @student.Department
+                                </td>
+
+                                <td>
+
+                                    <select class="form-select"
+                                            name="AttendanceList[@i].Status">
+
+                                        <option value="Present">
+                                            Present
+                                        </option>
+
+                                        <option value="Absent">
+                                            Absent
+                                        </option>
+
+                                        <option value="Late">
+                                            Late
+                                        </option>
+
+                                    </select>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody> *@
+
+                </table>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<style>
+
+    .attendance-table-container {
+
+        max-height: 75vh;
+
+        overflow-y: auto;
+
+        overflow-x: hidden;
+
+        border: 1px solid #dee2e6;
+
+        border-radius: 10px;
+    }
+
+    .attendance-table-container thead th {
+
+        position: sticky;
+
+        top: 0;
+
+        z-index: 100;
+
+        background: #EAF4FF;
+
+        color: #023E8A;
+
+        font-weight: 700;
+    }
+
+    .attendance-table-container::-webkit-scrollbar {
+
+        width: 8px;
+    }
+
+    .attendance-table-container::-webkit-scrollbar-thumb {
+
+        background: #023E8A;
+
+        border-radius: 10px;
+    }
+
+    #AttendanceDate {
+
+        height: 38px !important;
+    }
+
+</style>
+
+<script>
+
+    document.getElementById('departmentFilter')
+        .addEventListener('change', function () {
+
+            var selectedDepartment = this.value;
+
+            var rows = document.querySelectorAll('tbody tr');
+
+            rows.forEach(function (row) {
+
+                var department =
+                    row.cells[2].innerText.trim();
+
+                if (
+                    selectedDepartment === "" ||
+                    department === selectedDepartment
+                ) {
+                    row.style.display = "";
+                }
+                else {
+                    row.style.display = "none";
+                }
+
+            });
+
+        });
+
+</script>
+@* Export Excel File *@
+<script>
+
+    function exportExcel()
+    {
+        var department =
+            document.getElementById("departmentFilter").value;
+
+        var attendanceDate =
+            document.getElementById("AttendanceDate").value;
+
+        window.location.href =
+            '/Attendance/ExportAttendanceExcel?department='
+            + encodeURIComponent(department)
+            + '&attendanceDate='
+            + encodeURIComponent(attendanceDate);
+    }
+
+</script>

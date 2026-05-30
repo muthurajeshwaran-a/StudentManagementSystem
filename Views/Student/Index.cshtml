@@ -1,0 +1,200 @@
+@model IEnumerable<StudentManagementSystem.Models.Student>
+
+<div class="container-fluid">
+
+    <!-- PAGE HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h1 class="fw-bold mb-1">
+                Student List
+            </h1>
+
+            <p class="text-muted mb-0">
+                Manage all student records efficiently
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ACTION BAR -->
+
+    <div class="card shadow-sm border-0 rounded-4 mb-4">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <!-- ADD BUTTON -->
+
+                <a asp-action="Create"
+                   class="btn btn-primary px-4 py-2">
+
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Add Student
+
+                </a>
+
+                <!-- SEARCH FORM -->
+
+                <form method="get"
+                      asp-action="Index"
+                      class="d-flex">
+
+                    <input type="text"
+                           name="searchText"
+                           class="form-control me-2"
+                           placeholder="Search by name or department"
+                           style="width: 320px;" />
+
+                    <button type="submit"
+                            class="btn btn-dark px-4">
+
+                        <i class="bi bi-search me-1"></i>
+                        Search
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="grid-container">
+
+        <!-- TABLE -->
+
+        <div class="table-container">
+
+            <table id="studentTable"
+                   class="table table-bordered align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            <div class="grid-header">
+                                <span>Id</span>
+                            </div>
+                        </th>
+
+                        <th>
+                            <div class="grid-header">
+                                <span>First Name</span>
+                            </div>
+                        </th>
+
+                        <th>
+                            <div class="grid-header">
+                                <span>Last Name</span>
+                            </div>
+                        </th>
+
+                        <th>
+                            <div class="grid-header">
+                                <span>Email</span>
+                            </div>
+                        </th>
+
+                        <th>
+                            <div class="grid-header">
+                                <span>Department</span>
+                            </div>
+                        </th>
+
+                        <th>
+                            <div class="grid-header">
+                                <span>Actions</span>
+                            </div>
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var student in Model)
+                    {
+                        <tr>
+
+                            <td>@student.StudentId</td>
+
+                            <td>@student.FirstName</td>
+
+                            <td>@student.LastName</td>
+
+                            <td>@student.Email</td>
+
+                            <td>@student.Department</td>
+
+                            <td class="action-buttons">
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@student.StudentId"
+                                   class="btn btn-primary btn-sm">
+
+                                    <i class="bi bi-pencil-square"></i>
+
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@student.StudentId"
+                                   class="btn btn-primary btn-sm">
+
+                                    <i class="bi bi-trash"></i>
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <script>
+
+            var table = $('#studentTable').DataTable({
+
+                "columnDefs": [
+                    {
+                        "orderable": false,
+                        "targets": 5,
+                        "width": "120px"
+                    }
+                ],
+
+                "pageLength": 10,
+
+                "lengthChange": false,
+
+                "searching": false,
+
+                "info": false,
+
+                "paging": true,
+
+                "scrollY": "500px",
+
+                "scrollCollapse": true,
+
+                "scrollX": false,
+
+                "autoWidth": false,
+
+                "responsive": true
+
+            });
+
+        </script>
